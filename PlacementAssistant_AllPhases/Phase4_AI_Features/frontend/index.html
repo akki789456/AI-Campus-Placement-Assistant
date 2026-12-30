@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Placement Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-mark">PA</span>
+      <div><strong>Placement Assistant</strong><small>Final Year Project</small></div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="resume" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Resume Analysis
+      </button>
+      <button class="tab" data-tab="jobs" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg>Job Matches<span class="dot" hidden></span>
+      </button>
+      <button class="tab" data-tab="linkedin" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn Boost
+      </button>
+      <button class="tab" data-tab="interview" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Interview Prep
+      </button>
+      <button class="tab" data-tab="company" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg>Company Lookup
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <span id="aiStatus" class="status">Checking AI…</span>
+      <!-- Edit your details here -->
+      <p>Aman · B.Tech CSE (Bioinformatics)<br>SRM University, Haryana</p>
+    </div>
+  </aside>
+
+  <!-- ============ Pages ============ -->
+  <main class="content">
+
+    <!-- Resume Analysis -->
+    <section class="page" id="page-resume">
+      <header class="page-head">
+        <h1>Resume Analysis</h1>
+        <p>Upload your resume (PDF) and choose the role you are applying for.</p>
+      </header>
+
+      <div class="card upload-card">
+        <div class="field">
+          <label for="role">Target role</label>
+          <select id="role"><option value="auto">Auto-detect from resume</option></select>
+        </div>
+        <div class="field grow">
+          <label for="file">Resume PDF</label>
+          <label id="drop" class="drop" for="file">
+            <input type="file" id="file" accept=".pdf">
+            <span id="fileName">Click to choose a file or drag it here</span>
+          </label>
+        </div>
+        <button id="analyzeBtn" class="btn" disabled>Analyze</button>
+      </div>
+      <p id="checkError" class="error" role="alert"></p>
+
+      <div id="results" hidden>
+        <div class="card score-card">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle id="ringFill" class="ring-fill" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="ring-text"><span id="scoreNum">0</span><small>ATS score</small></div>
+          </div>
+          <div class="score-info">
+            <p class="muted">Scored for</p>
+            <h2 id="roleLine"></h2>
+            <div class="match-head"><span>Skill match</span><strong id="matchPct">0%</strong></div>
+            <div class="bar"><div id="matchBar" class="bar-fill"></div></div>
+            <table class="breakdown"><tbody id="breakdown"></tbody></table>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Skills found</h3>
+            <div id="matched" class="chips"></div>
+          </div>
+          <div class="card">
+            <h3>Skill gap</h3>
+            <p class="label">Learn first (required)</p>
+            <div id="learnFirst" class="chips"></div>
+            <p class="label">Learn next (good to have)</p>
+            <div id="learnNext" class="chips"></div>
+            <p id="readiness" class="readiness"></p>
+          </div>
+          <div class="card">
+            <h3>Improve your resume</h3>
+            <ul id="tips" class="list"></ul>
+          </div>
+          <div class="card">
+            <h3>Suggested certificates</h3>
+            <ul id="certs" class="list certs"></ul>
+          </div>
+          <div class="card wide">
+            <h3>Details read from your resume</h3>
+            <table class="info"><tbody id="resumeInfo"></tbody></table>
+          </div>
+        </div>
+        <button class="btn ghost" data-go="jobs">See job matches →</button>
+      </div>
+    </section>
+
+    <!-- Job Matches -->
+    <section class="page" id="page-jobs" hidden>
+      <header class="page-head">
+        <h1>Job Matches</h1>
+        <p>Your 3 best-fit roles out of 20, with links to live fresher and internship openings.</p>
+      </header>
+      <div class="empty needs-resume">Analyze your resume first to see job matches.</div>
+      <ol id="topJobs" class="jobs"></ol>
+    </section>
+
+    <!-- LinkedIn -->
+    <section class="page" id="page-linkedin" hidden>
+      <header class="page-head">
+        <h1>LinkedIn Boost</h1>
+        <p>Headline, About section and skills written from your resume, plus a profile checklist.</p>
+      </header>
+      <div class="empty needs-resume">Analyze your resume first to get LinkedIn suggestions.</div>
+      <button id="linkedinBtn" class="btn" hidden>Generate LinkedIn suggestions</button>
+      <p id="linkedinError" class="error" role="alert"></p>
+      <div id="linkedinResult"></div>
+    </section>
+
+    <!-- Interview -->
+    <section class="page" id="page-interview" hidden>
+      <header class="page-head">
+        <h1>Interview Prep</h1>
+        <p>Practice questions for a role. After a resume analysis, questions use your skills.</p>
+      </header>
+      <div class="card row">
+        <select id="interviewRole"></select>
+        <button id="interviewBtn" class="btn">Get questions</button>
+      </div>
+      <p id="interviewError" class="error" role="alert"></p>
+      <ol id="questions" class="questions"></ol>
+    </section>
+
+    <!-- Company -->
+    <section class="page" id="page-company" hidden>
+      <header class="page-head">
+        <h1>Company Lookup</h1>
+        <p>Hiring exam, selection process and fresher roles for a company.</p>
+      </header>
+      <div class="card row">
+        <input id="companyInput" type="text" placeholder="Company name, e.g. TCS, Infosys, Zoho" autocomplete="off">
+        <button id="companyBtn" class="btn">Search</button>
+      </div>
+      <p id="companyError" class="error" role="alert"></p>
+      <div id="companyResult"></div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

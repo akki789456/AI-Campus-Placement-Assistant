@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Placement Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">Placement<span>Assistant</span></a>
+    <nav>
+      <a href="#check">Resume check</a>
+    </nav>
+    <span id="serverStatus" class="ai-status">Checking server…</span>
+  </header>
+
+  <main>
+    <!-- Resume check -->
+    <section id="check" class="hero">
+      <div class="hero-text">
+        <h1>See your resume the way <mark>hiring software</mark> sees it.</h1>
+        <p>Upload your resume, pick the job you want, and get an ATS score, missing skills and what to learn next.</p>
+      </div>
+      <div class="upload">
+        <label for="role">Job role</label>
+        <select id="role"><option value="auto">Auto-detect from my resume</option></select>
+
+        <label for="file">Resume (PDF)</label>
+        <label id="drop" class="drop" for="file">
+          <input type="file" id="file" accept=".pdf">
+          <strong id="fileName">Choose a PDF</strong>
+          <span>or drag it here</span>
+        </label>
+
+        <button id="analyzeBtn" class="btn" disabled>Check my resume</button>
+        <p id="checkError" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="score-row">
+        <div class="score">
+          <span id="scoreNum" class="score-num">0</span>
+          <span class="score-of">/100 ATS score</span>
+          <p id="roleLine" class="role-line"></p>
+        </div>
+        <div class="match">
+          <div class="match-head"><span>Skill match for this role</span><strong id="matchPct">0%</strong></div>
+          <div class="bar"><div id="matchBar" class="bar-fill"></div></div>
+          <div id="breakdown" class="breakdown"></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="panel">
+          <h2>Skills found</h2>
+          <div id="matched" class="chips"></div>
+        </article>
+        <article class="panel">
+          <h2>Learn first</h2>
+          <p class="note">Required for this role and missing from your resume.</p>
+          <div id="learnFirst" class="chips"></div>
+          <h3>Learn next</h3>
+          <div id="learnNext" class="chips"></div>
+          <p id="readiness" class="readiness"></p>
+        </article>
+        <article class="panel wide">
+          <h2>Fix these on your resume</h2>
+          <ul id="tips" class="tips"></ul>
+        </article>
+        <article class="panel wide">
+          <h2>What we read from your resume</h2>
+          <dl id="resumeInfo" class="info"></dl>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>AI Campus Placement Assistant · FastAPI + SQLite</footer>
+  <script src="app.js"></script>
+</body>
+</html>
