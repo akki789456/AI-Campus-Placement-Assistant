@@ -83,7 +83,7 @@ To explore the project locally:
 
 1. Clone the repository
 
-git clone https://github.com/akki789456/AI-Campus-Placement-Assistant.git
+git clone https://github.com/AkshatGautam05/AI-Campus-Placement-Assistant.git
 
 2. Open the project folder
 
